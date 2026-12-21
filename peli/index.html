@@ -107,6 +107,7 @@ body {
 #fullscreen:hover, #fullscreen:focus-visible { background: #664322; color: white; }
 #fullscreen-error { right: calc(60px + 2vw); max-width: 60vw; }
 </style>
+<link rel="stylesheet" href="asennus.css">
 </head>
 	<body>
 		<canvas id="canvas">
@@ -130,7 +131,8 @@ if ('serviceWorker' in navigator) {
 		.catch(error => console.warn('Välimuisti ei ole käytössä', error));
 }
 </script>
-		<script src="index.js" onerror="document.querySelector('#status h1').textContent='Tarkista verkkoyhteys ja avaa peli uudelleen.'"></script>
+		<script src="asennus.js"></script>
+<script src="index.js" onerror="document.querySelector('#status h1').textContent='Tarkista verkkoyhteys ja avaa peli uudelleen.'"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":61779956,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;

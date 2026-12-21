@@ -1,7 +1,7 @@
 // Revalidate on launch. Never force a reload during play.
 const cacheName = 'alastalo-peli-v1';
 const assets = new Set([
-  'index.html', 'index.js', 'index.wasm', 'index.pck', 'index.icon.png',
+  'asennus.js', 'asennus.css', 'index.html', 'index.js', 'index.wasm', 'index.pck', 'index.icon.png',
   'manifest.webmanifest', 'index.apple-touch-icon.png', 'laiva-192.png', 'laiva-512.png'
 ].map(name => new URL(name, self.registration.scope).href));
 
