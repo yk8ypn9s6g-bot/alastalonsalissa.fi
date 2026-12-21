@@ -1,0 +1,33 @@
+name: Tarkista Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tarkistus
+  cancel-in-progress: true
+jobs:
+  verkkosivu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Vertaa HTTPS-sivustoa julkaisuun
+        run: |
+          set -eu
+          base="https://yk8ypn9s6g-bot.github.io/alastalonsalissa.fi"
+          for file in index.html sali.css parkki.webp peli/index.html peli/index.js peli/index.wasm peli/index.pck; do
+            for attempt in {1..18}; do
+              if curl --proto '=https' -fsSL --max-time 60 -o "$RUNNER_TEMP/ladattu" -w '%{http_code} %{content_type} ' "$base/$file?v=$GITHUB_SHA" && cmp -s "$file" "$RUNNER_TEMP/ladattu"; then
+                echo "$file OK"
+                break
+              fi
+              echo "$file ei vielä vastaa julkaisua"
+              if [ "$attempt" = 18 ]; then exit 1; fi
+              sleep 15
+            done
+          done
