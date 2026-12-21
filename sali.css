@@ -1,0 +1,133 @@
+* { box-sizing: border-box }
+:root {
+  --muste: #14324b;
+  --messinki: #926226;
+  --paperi: #fff1da;
+}
+body {
+  margin: 0;
+  color: var(--muste);
+  background: #fff9ec;
+  font: 1.25rem/1.65 Georgia, "Times New Roman", serif;
+}
+header {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(29vw, 35rem);
+  padding: 1.75rem 0;
+  background: var(--paperi);
+  border-top: 5px solid var(--muste);
+  border-bottom: 4px double var(--messinki);
+}
+header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(86%, 105rem);
+  background: url(parkki.webp) right center / 100% auto no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black 33%);
+}
+.tunnus {
+  width: 43%;
+  margin-left: max(1%, 50% - 45rem);
+  max-width: 40rem;
+  text-align: center;
+}
+.koriste {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  color: var(--messinki);
+}
+.koriste::before, .koriste::after {
+  content: "";
+  width: 4rem;
+  border-top: 1px solid;
+}
+.koriste svg { width: 2.4rem }
+h1 {
+  font-size: clamp(4rem, 6.8vw, 8rem);
+  letter-spacing: -.055em;
+  font-weight: normal;
+  line-height: .87;
+  margin: .12em 0 0;
+}
+h1 em { display: block; font-size: .88em }
+.tunnus p {
+  margin: 1rem 0 1.35rem;
+  text-transform: uppercase;
+  letter-spacing: .24em;
+  font-size: .87rem;
+  font-weight: bold;
+  color: #794d1e;
+}
+a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  margin: auto;
+  width: fit-content;
+  padding: .8rem 1.85rem;
+  background: var(--muste);
+  color: #fff5dd;
+  font: bold 1.125rem/1.55 Georgia, serif;
+  outline: 1px solid #dcb779;
+  outline-offset: -5px;
+  text-decoration: none;
+  border-radius: 3px;
+}
+a svg { width: 1.65rem; color: #ebc88d }
+a:hover { background: #235472 }
+a:focus-visible { box-shadow: 0 0 0 3px ivory, 0 0 0 6px #9a5019 }
+main {
+  width: min(90%, 45rem);
+  margin: clamp(2rem,4vw,4rem) auto;
+  color: #242d33;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+h2 {
+  margin: 0 0 .85em;
+  color: var(--muste);
+  text-align: center;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: normal;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  hyphens: none;
+}
+h2 + p::first-letter {
+  float: left;
+  font-size: 3.6em;
+  line-height: .85;
+  margin: .08em .08em 0 0;
+  color: var(--messinki);
+}
+main .koriste, main a { margin: 2.25rem auto }
+strong { color: var(--muste) }
+@media (min-width: 123rem) {
+  header::before { right: calc(50% - 61rem); mask-image: linear-gradient(90deg, transparent, black 33%, black 87%, transparent) }
+}
+@media (max-width: 58rem) {
+  header { padding: 1.5rem 0 0 }
+  .tunnus { width: 100%; margin: auto }
+  header::before {
+    position: static;
+    order: 1;
+    width: 100%;
+    height: min(50vw, 19rem);
+    background-size: auto 100%;
+    background-position: 70% center;
+    mask-image: linear-gradient(transparent, black 10%);
+  }
+  h1 { font-size: clamp(3.2rem, 14vw, 4.5rem) }
+  .tunnus p { font-size: .75rem; margin: .9rem 0 1rem }
+  .koriste svg { width: 2rem }
+  main { font-size: 1.125rem }
+}
