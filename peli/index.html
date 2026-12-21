@@ -93,7 +93,24 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <style>canvas{touch-action:none}body{overscroll-behavior:none}</style>
-	</head>
+	<style>
+#fullscreen, #fullscreen-error {
+  position: fixed;
+  top: max(12vh, 48px);
+  right: max(1.7vw, env(safe-area-inset-right));
+  z-index: 5;
+  color: #f3d9a1;
+  background: rgba(36,24,16,.91);
+  border: 1px solid #bc965e;
+  border-radius: 6px;
+  padding: 9px;
+}
+#fullscreen { cursor: pointer; touch-action: manipulation; }
+#fullscreen svg { display: block; pointer-events: none; }
+#fullscreen:hover, #fullscreen:focus-visible { background: #664322; color: white; }
+#fullscreen-error { right: calc(60px + 2vw); max-width: 60vw; }
+</style>
+</head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
@@ -215,6 +232,45 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<button id="fullscreen" type="button" lang="fi" hidden>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path/></svg>
+</button>
+<span id="fullscreen-error" role="status" lang="fi" hidden>Koko näytön tilan vaihtaminen ei onnistunut.</span>
+<script>
+(() => {
+  const page = document.documentElement;
+  const button = document.getElementById('fullscreen');
+  const canvas = document.getElementById('canvas');
+  const enter = page.requestFullscreen || page.webkitRequestFullscreen;
+  const leave = document.exitFullscreen || document.webkitExitFullscreen;
+  const active = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function refresh() {
+    button.hidden = !enter || !leave || !(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    button.title = active() ? 'Poistu koko näytöstä' : 'Koko näyttö';
+    button.setAttribute('aria-label', button.title);
+    button.querySelector('path').setAttribute('d', active()
+      ? 'M3 9H9V3 M15 3V9H21 M21 15H15V21 M9 21V15H3'
+      : 'M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15');
+  }
+  for (const event of ['fullscreenchange', 'webkitfullscreenchange']) {
+    document.addEventListener(event, refresh);
+  }
+  button.addEventListener('click', async () => {
+    try {
+      if (active()) await leave.call(document);
+      else await enter.call(page);
+    } catch {
+      const notice = document.getElementById('fullscreen-error');
+      notice.hidden = false;
+      setTimeout(() => { notice.hidden = true; }, 4000);
+    } finally {
+      refresh();
+      canvas.focus();
+    }
+  });
+  refresh();
+})();
+</script>
+</body>
 </html>
 
