@@ -131,3 +131,13 @@ strong { color: var(--muste) }
   .koriste svg { width: 2rem }
   main { font-size: 1.125rem }
 }
+
+.tunnus .ohje {
+  max-width: 33em;
+  margin: 0 auto 1.25rem;
+  padding: .6em 1em;
+  background: var(--paperi);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.45;
+}
+.tunnus small { display: block; margin-top: .25em }

@@ -92,7 +92,7 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<meta name="robots" content="noindex, follow"><meta name="description" content="Pelaa Alastalon salissa – Pukkilan piina -selainpeliä."><style>canvas{touch-action:none}body{overscroll-behavior:none}</style><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f061678f95b4b998e22608f9083ea3a"}'></script><!-- End Cloudflare Web Analytics -->
+<meta name="robots" content="noindex, follow"><meta name="description" content="Pelaa Alastalon salissa – Pukkilan piina -selainpeliä."><style>canvas{touch-action:none}body{overscroll-behavior:none}</style><script>document.addEventListener('DOMContentLoaded',()=>{  const bar=document.getElementById('status-progress'), notice=document.getElementById('status-notice'), overlay=document.getElementById('status');  if(!bar||!notice||!overlay)return;  const box=document.createElement('div'), label=document.createElement('span'), retry=document.createElement('button');  box.style.cssText='position:absolute;top:5%;left:5%;width:90%;text-align:center;color:#fff4d8;background:#183331;font:18px Georgia;padding:10px 0';  label.setAttribute('role','status');  retry.textContent='Yritä uudelleen';  retry.style.cssText='padding:10px;margin:6px;font-size:16px';  retry.onclick=()=>location.reload();  box.append(label,retry);  overlay.append(box);  function update(){  const error=notice.textContent.trim().length>0;  retry.hidden=!error;  const text=error?'Lataus keskeytyi. Tarkista yhteys ja yritä uudelleen. Tallennusta ei poisteta.':bar.position===1?'Valmistellaan salia…':'Ladataan peliä…';  if(label.textContent!==text)label.textContent=text;  }  const watch=new MutationObserver(update);  watch.observe(bar,{attributes:true});  watch.observe(notice,{childList:true});  update(); });</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f061678f95b4b998e22608f9083ea3a"}'></script><!-- End Cloudflare Web Analytics -->
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -111,7 +111,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":61788980,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":61803108,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
